@@ -1,0 +1,77 @@
+configuration {
+    show-icons: true;
+    display-drun: "Applications";
+}
+
+* {
+    font: "JetBrainsMono Nerd Font 13";
+    background-color: #151515;
+    text-color: #d0d0d0;
+}
+
+window {
+    width: 650px;
+    background-color: #151515;
+    border: 2px;
+    border-color: #555555;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+mainbox {
+    background-color: #151515;
+    children: [ inputbar, listview ];
+    spacing: 15px;
+}
+
+inputbar {
+    background-color: #202020;
+    children: [ prompt, entry ];
+    padding: 10px;
+    border-radius: 8px;
+}
+
+prompt {
+    background-color: #202020;
+    text-color: #aaaaaa;
+    padding: 0px 10px 0px 0px;
+}
+
+entry {
+    background-color: #202020;
+    text-color: #eeeeee;
+    placeholder: "Search applications...";
+    placeholder-color: #666666;
+}
+
+listview {
+    background-color: #151515;
+    columns: 1;
+    lines: 8;
+    spacing: 5px;
+    fixed-height: true;
+}
+
+element {
+    background-color: #151515;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: #c0c0c0;
+}
+
+element selected {
+    background-color: #333333;
+}
+
+element selected element-text {
+    background-color: #333333;
+    text-color: #eeeeee;
+}
+
+element-icon {
+    background-color: transparent;
+}
