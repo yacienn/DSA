@@ -1,7 +1,7 @@
 
 #include <stdio.h>
 #include <string.h>
-#include "symboles.h"
+#include "symbol.h"
 
 // Actual Symbol Table
 Symbol symbols[MAX_SYMBOLS];
@@ -26,7 +26,7 @@ int lookupSymbol(const char *name)
 
 // Insert a new symbol
 // Returns true if successful, false otherwise
-bool insertSymbol(const char *name, const char *type)
+bool insertSymbol(const char *type, const char *name)
 {
     // Check arguments and their lengths
     if (name == NULL || type == NULL ||

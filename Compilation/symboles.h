@@ -19,7 +19,7 @@ extern Symbol symbols[MAX_SYMBOLS];
 extern int symbolCount;
 
 // Function declarations
-bool insertSymbol(const char *name, const char *type);
+bool insertSymbol(const char *type, const char *name);
 int lookupSymbol(const char *name);
 void displaySymbolTable(void);
 

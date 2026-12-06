@@ -14,10 +14,12 @@ extern int nb_ligne;
 
 program:
       declaration
+      | program declaration
     ;
 declaration:
       IDENTIFIER IDF EQUAL CST PVG
-      {
+      {   
+          insertSymbol($1, $2);
           printf("Declaration correct!\n");
       }
     ;
