@@ -28,13 +28,16 @@ program:
 
 declaration:
       IDENTIFIER IDF EQUAL CST PVG
-      {
+      {DSA
+DSA
+
           if (insertSymbol($1, $2, false))
               printf("Variable declaration correct!\n");
 
           free($1);
           free($2);
-          free($4);
+          free($4); 
+          
       }
     | CONSTENT IDENTIFIER IDF EQUAL CST PVG
       {
