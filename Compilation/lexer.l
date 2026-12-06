@@ -1,7 +1,12 @@
 
+%option noyywrap
+
 %{
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "parser.tab.h"
+
 int nb_ligne = 1;
 %}
 
@@ -13,27 +18,50 @@ identifier (int|float|string)
 IDF {lettre}({lettre}|{chiffre})*
 CST {chiffre}+
 IDENTIFIER {identifier}
+CONSTENT "const"
 EQUAL =
 
 %%
 
-{IDENTIFIER}    { return IDENTIFIER; }
+{CONSTENT} {
+    return CONSTENT;
+}
 
-{IDF}       { return IDF; }
+{IDENTIFIER} {
+    yylval.str = strdup(yytext);
+    return IDENTIFIER;
+}
 
-{CST}       { return CST; }
+{IDF} {
+    yylval.str = strdup(yytext);
+    return IDF;
+}
 
-{EQUAL}     { return EQUAL; }
+{CST} {
+    yylval.str = strdup(yytext);
+    return CST;
+}
 
-;           { return PVG; }
+{EQUAL} {
+    return EQUAL;
+}
 
-[ \t]+      { /* Ignore spaces and tabs */ }
+; {
+    return PVG;
+}
 
-\n          { nb_ligne++; }
+[ \t]+ {
+    /* Ignore spaces and tabs */
+}
 
-.           {
-                printf("Lexical error at line %d: %s\n",
-                       nb_ligne, yytext);
-            }
+\n {
+    nb_ligne++;
+}
 
-%% 
+. {
+    printf("Lexical error at line %d: %s\n",
+           nb_ligne, yytext);
+    return yytext[0];
+}
+
+%%
