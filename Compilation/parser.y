@@ -8,7 +8,7 @@ void yyerror(const char *s);
 extern int nb_ligne;
 %}
 
-%token LOCKED IDF CST EQUAL PVG
+%token IDENTIFIER IDF CST EQUAL PVG
 
 %%
 
@@ -16,7 +16,7 @@ program:
       declaration
     ;
 declaration:
-      LOCKED IDF EQUAL CST PVG
+      IDENTIFIER IDF EQUAL CST PVG
       {
           printf("Declaration correct!\n");
       }

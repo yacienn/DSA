@@ -2,23 +2,22 @@
 %{
 #include <stdio.h>
 #include "parser.tab.h"
-
 int nb_ligne = 1;
 %}
 
 lettre [a-zA-Z]
 chiffre [0-9]
 
-locked (int|float|string)
+identifier (int|float|string)
 
 IDF {lettre}({lettre}|{chiffre})*
 CST {chiffre}+
-LOCKED {locked}
+IDENTIFIER {identifier}
 EQUAL =
 
 %%
 
-{LOCKED}    { return LOCKED; }
+{IDENTIFIER}    { return IDENTIFIER; }
 
 {IDF}       { return IDF; }
 
