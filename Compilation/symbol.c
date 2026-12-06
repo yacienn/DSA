@@ -1,7 +1,7 @@
 
 #include <stdio.h>
 #include <string.h>
-#include "symbol.h"
+#include "symboles.h"
 
 // Actual Symbol Table
 Symbol symbols[MAX_SYMBOLS];
@@ -52,6 +52,7 @@ bool insertSymbol(const char *name, const char *type)
     }
 
     // Insert symbol into the array
+    //extract the name and type 
     strcpy(symbols[symbolCount].name, name);
     strcpy(symbols[symbolCount].type, type);
 

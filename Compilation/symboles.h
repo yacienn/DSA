@@ -5,16 +5,17 @@
 #include <stdbool.h>
 
 #define MAX_SYMBOLS 100
-
+#define MAX_NAME_LENGTH 50
+#define MAX_TYPE_LENGTH 20
 
 // Represents one symbol
 typedef struct {
-    char name[50];
-    char type[15];
+    char name[MAX_NAME_LENGTH];
+    char type[MAX_TYPE_LENGTH];
 } Symbol;
 
 // Symbol table declarations
-extern Symbol symbols[100];
+extern Symbol symbols[MAX_SYMBOLS];
 extern int symbolCount;
 
 // Function declarations
