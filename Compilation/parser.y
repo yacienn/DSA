@@ -56,7 +56,7 @@ void yyerror(const char *s)
 
 int main(void)
 {
-    printf("Enter your code:\n");
+    printf("Enter your code :\n");
 
     yyparse();
 
